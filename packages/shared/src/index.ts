@@ -3,3 +3,6 @@ export const isObject = (val: unknown) =>
 
 export const hasChanged = (val: any, oldVal: any) =>
   !Object.is(val, oldVal)
+
+export const isFunction = (val: unknown) =>
+  typeof val === 'function'

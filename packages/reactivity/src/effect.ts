@@ -1,4 +1,7 @@
+import { ComputedRefImpl } from "./computed"
 import { createDep, Dep } from "./dep"
+
+export type EffectScheduler = (...args: any[]) => any
 
 type KeyToDepMap = Map<any, Dep>
 
@@ -58,7 +61,15 @@ export function triggerEffects(dep: Dep) {
   // const effects = isArray(dep) ? dep : [...dep]
   const effects = dep
   for (const effect of effects) {
-    triggerEffect(effect)
+    // 先触发 computed 依赖，避免死循环
+    if (effect.computed) {
+      triggerEffect(effect)
+    }
+  }
+  for (const effect of effects) {
+    if (!effect.computed) {
+      triggerEffect(effect)
+    }
   }
 }
 
@@ -66,14 +77,19 @@ export function triggerEffects(dep: Dep) {
  * 触发指定依赖
  */
 export function triggerEffect(effect: ReactiveEffect) {
-  effect.run()
+  if (effect.scheduler) {
+    effect.scheduler()
+  } else {
+    effect.run()
+  }
 }
 
 /**
  * ReactiveEffect 类
  */
 export class ReactiveEffect<T = any> {
-  constructor(public fn: () => T) { }
+  public computed?: ComputedRefImpl<T>
+  constructor(public fn: () => T, public scheduler: EffectScheduler | null = null) { }
   run() {
     activeEffect = this
     return this.fn()
