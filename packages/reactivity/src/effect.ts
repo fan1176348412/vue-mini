@@ -1,3 +1,4 @@
+import { extend } from "@vue/shared"
 import { ComputedRefImpl } from "./computed"
 import { createDep, Dep } from "./dep"
 
@@ -94,13 +95,24 @@ export class ReactiveEffect<T = any> {
     activeEffect = this
     return this.fn()
   }
+  stop() { }
+}
+
+export interface ReactiveEffectOptions {
+  lazy?: boolean
+  scheduler?: EffectScheduler
 }
 
 /**
  * effect 函数
  * @param fn 回调函数
  */
-export function effect(fn: () => void) {
+export function effect(fn: () => void, options?: ReactiveEffectOptions) {
   const _effect = new ReactiveEffect(fn)
-  _effect.run()
+  if (options) {
+    extend(_effect, options)
+  }
+  if (!options || !options.lazy) {
+    _effect.run()
+  }
 }

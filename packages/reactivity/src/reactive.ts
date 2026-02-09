@@ -1,6 +1,10 @@
 import { isObject } from '@vue/shared';
 import { mutableHandlers } from './baseHandlers';
 
+enum ReactiveFlags {
+  IS_REACTIVE = '__v_isReactive',
+}
+
 /**
  * 响应式 Map 缓存对象
  * key: 原始对象
@@ -32,6 +36,8 @@ function createReactiveObject(target: object, baseHandlers: ProxyHandler<object>
   }
   // 未被代理，则创建代理对象
   const proxy = new Proxy(target, baseHandlers)
+  // 标识为 reactive 对象
+  proxy[ReactiveFlags.IS_REACTIVE] = true
   // 缓存代理对象
   proxyMap.set(target, proxy)
   // 返回代理对象
@@ -45,4 +51,13 @@ function createReactiveObject(target: object, baseHandlers: ProxyHandler<object>
  */
 export function toReactive(value: any) {
   return isObject(value) ? reactive(value) : value
+}
+
+/**
+ * 判断是否为 reactive 对象
+ * @param value 要判断的值
+ * @returns 是否为 reactive 对象
+ */
+export function isReactive(value: any): boolean {
+  return !!(value && value[ReactiveFlags.IS_REACTIVE])
 }

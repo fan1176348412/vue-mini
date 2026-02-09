@@ -6,3 +6,7 @@ export const hasChanged = (val: any, oldVal: any) =>
 
 export const isFunction = (val: unknown) =>
   typeof val === 'function'
+
+export const extend = Object.assign
+
+export const EMPTY_OBJ: { readonly [key: string]: any } = {}

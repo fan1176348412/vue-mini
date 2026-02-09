@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="../../dist/vue.js"></script>
+</head>
+
+<body>
+</body>
+<script>
+  const { reactive, effect, watch } = Vue
+
+  const obj = reactive({
+    name: 'John',
+  })
+
+  watch(() => obj.name, (newValue, oldValue) => {
+    console.log(newValue, oldValue);
+  })
+
+  setTimeout(() => {
+    obj.name = 'Mike'
+  }, 2000)
+</script>
+
+</html>
