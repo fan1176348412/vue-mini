@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="../../dist/vue.js"></script>
+</head>
+
+<body>
+  <div id="app">
+    <div id="text"></div>
+    <div id="comment"></div>
+    <div id="fragment"></div>
+  </div>
+</body>
+<script>
+  const { h, render, Text, Comment, Fragment } = Vue
+  const textContainer = document.querySelector('#text')
+  const textVNode = h(Text, 'Text vnode')
+  const commentContainer = document.querySelector('#comment')
+  const commentVNode = h(Comment, 'Comment vnode')
+  const fragmentContainer = document.querySelector('#fragment')
+  const fragmentVNode = h(Fragment, 'Fragment vnode')
+  // render(textVNode, textContainer)
+  // render(commentVNode, commentContainer)
+  // render(fragmentVNode, fragmentContainer)
+  console.log(Text, Comment, Fragment);
+  console.log('textVNode', textVNode);
+  console.log('commentVNode', commentVNode);
+  console.log('fragmentVNode', fragmentVNode);
+</script>
+
+</html>
